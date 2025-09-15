@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Arthouse Media OU — Videoproduktsioon Tallinnas</title>
+  <meta name="description" content="Arthouse Media OU — videoproduktsioon ja postproduktsioon: reklaamid, korporatiiv, sotsiaalmeedia klipid, värvikorrektsioon ja montaaž. Tallinn, Eesti." />
+  <meta name="theme-color" content="#0a0a0a" />
+  <style>
+    :root{
+      /* Must + oranž (kinotulede vibe) */
+      --bg: #0a0a0a;           /* tume taust */
+      --ink: #f6f6f6;          /* põhitekst */
+      --muted: #c9c9c9;        /* kõrvaltekst */
+      --panel: #121212;        /* kaardid */
+      --line: rgba(255,255,255,.08);
+      --orange: #ff8a2b;       /* oranž aktsent */
+      --orange-2: #ffb370;     /* hele oranž */
+      --ring: rgba(255,138,43,.35);
+      --radius: 16px;
+      --shadow: 0 14px 44px rgba(0,0,0,.55);
+      --w: min(1080px, 92%);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0; font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial; color:var(--ink); background:var(--bg)}
+    a{color:inherit; text-decoration:none}
+    img{max-width:100%; display:block}
+
+    .wrap{width:var(--w); margin:0 auto}
+
+    /* NAV */
+    header{position:sticky; top:0; z-index:40; background:rgba(10,10,10,.86); border-bottom:1px solid var(--line); backdrop-filter:saturate(140%) blur(8px)}
+    .nav{display:flex; align-items:center; gap:16px; padding:12px 0}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:900}
+    .logo{width:34px; height:34px; border-radius:8px; background: conic-gradient(from 220deg, #1c1c1c, var(--orange), #1c1c1c, var(--orange-2)); box-shadow:0 6px 20px rgba(255,138,43,.35)}
+    .navlinks{margin-left:auto; display:flex; gap:14px; flex-wrap:wrap}
+    .navlinks a{opacity:.95; padding:8px 12px; border-radius:10px}
+    .navlinks a:hover{background:rgba(255,255,255,.06)}
+    .cta{margin-left:8px; background:linear-gradient(135deg, var(--orange), var(--orange-2)); color:#121212; font-weight:800; padding:10px 14px; border-radius:12px; border:0}
+
+    /* HERO — lai bänner taustfotoga, tekst keskel */
+    .hero{position:relative; isolation:isolate}
+    .hero .bg{position:relative; height:46vh; min-height:360px; background:#111 url('hero-video.jpg') center/cover no-repeat;}
+    .hero .overlay{position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,.65));}
+    .hero .content{position:absolute; inset:0; display:grid; place-items:center; text-align:center; padding:0 16px}
+    .hero h1{font-size: clamp(26px, 4.6vw, 46px); line-height:1.08; margin:0}
+    .hero p{margin:10px 0 18px; color:var(--muted)}
+    .hero .btns{display:flex; gap:12px; justify-content:center; flex-wrap:wrap}
+    .btn{display:inline-flex; align-items:center; gap:8px; padding:12px 16px; border-radius:12px; border:1px solid var(--line)}
+    .btn.primary{background:linear-gradient(135deg, var(--orange), var(--orange-2)); color:#121212; border:0; font-weight:800}
+    .btn.ghost{background:rgba(255,255,255,.06)}
+    .btn:hover{transform:translateY(-1px)}
+
+    /* Pea-kolonn nagu näitekuval */
+    .col{width:var(--w); margin:36px auto}
+
+    /* "Meist" kaart pildiga */
+    .about{display:grid; grid-template-columns: 1fr; gap:14px}
+    .about figure{margin:0; border-radius:14px; overflow:hidden; border:1px solid var(--line); box-shadow:var(--shadow)}
+    .about img{height:260px; width:100%; object-fit:cover}
+    .about p{color:var(--muted)}
+
+    /* Teenused 2-k veergu (kaardid) */
+    .grid2{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+    @media (max-width: 820px){ .grid2{grid-template-columns:1fr} }
+    .card{background:var(--panel); border-radius:14px; padding:16px; border:1px solid var(--line); box-shadow:var(--shadow)}
+    .card h3{margin:0 0 6px; color:var(--orange)}
+    .card .thumb{height:160px; border-radius:10px; overflow:hidden; margin-bottom:10px; border:1px solid var(--line)}
+    .card .thumb img{width:100%; height:100%; object-fit:cover}
+
+    /* Lai illustreeritud bänner keskel */
+    .banner{margin:22px 0; border-radius:16px; overflow:hidden; border:1px solid var(--line); box-shadow:var(--shadow)}
+    .banner img{width:100%; height:340px; object-fit:cover}
+
+    /* Miks valida meid — väikesed kaardid reas */
+    .four{display:grid; grid-template-columns:repeat(4,1fr); gap:12px}
+    @media (max-width: 1000px){ .four{grid-template-columns:1fr 1fr} }
+    @media (max-width: 560px){ .four{grid-template-columns:1fr} }
+    .mini{background:#141414; border:1px solid var(--line); border-radius:12px; padding:14px}
+
+    /* Kontaktivorm */
+    form{display:grid; gap:12px}
+    label{font-weight:700}
+    .input, textarea{width:100%; padding:12px 14px; border-radius:12px; background:#0f0f0f; color:var(--ink); border:1px solid rgba(255,255,255,.14); outline:none}
+    .input:focus, textarea:focus{box-shadow:0 0 0 4px var(--ring); border-color:transparent}
+    .msg{padding:10px 12px; border-radius:12px; display:none}
+    .msg.ok{display:block; background:rgba(34,197,94,.12); border:1px solid rgba(34,197,94,.35); color:#a7f3d0}
+    .msg.err{display:block; background:rgba(239,68,68,.12); border:1px solid rgba(239,68,68,.35); color:#fecaca}
+
+    footer{padding:26px 0 34px; color:var(--muted); border-top:1px solid var(--line); background:#0b0b0b}
+    .footwrap{width:var(--w); margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap}
+    .social{display:flex; gap:10px}
+    .icon{width:30px; height:30px; border-radius:999px; display:grid; place-items:center; background:rgba(255,255,255,.08); border:1px solid var(--line)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand"><div class="logo" aria-hidden="true"></div><span>Arthouse Media OU</span></div>
+      <nav class="navlinks" aria-label="Põhinavigatsioon">
+        <a href="#meist">Meist</a>
+        <a href="#teenused">Teenused</a>
+        <a href="#miks">Miks valida meid?</a>
+        <a href="#kes">Kes me oleme</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+      <a class="cta" href="#kontakt">Saada sõnum</a>
+    </div>
+  </header>
+
+  <!-- HERO bänner -->
+  <section class="hero" id="hero">
+    <div class="bg"></div>
+    <div class="overlay"></div>
+    <div class="content">
+      <div>
+        <h1>Liikuva pildi ja videoproduktsiooni stuudio</h1>
+        <p>Reklaamid · Korporatiiv · Sotsiaalmeedia · Dokumentaal</p>
+        <div class="btns">
+          <a class="btn primary" href="#teenused">Meie teenused</a>
+          <a class="btn ghost" href="#kontakt">Võta ühendust</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ülemine kitsas kolonn (nagu näites) -->
+  <div class="col">
+    <!-- Meist plokk pildiga -->
+    <section id="meist" class="about">
+      <figure>
+        <!-- Asenda pilt oma meeskonna/loominguga: hero-about.jpg -->
+        <img src="hero-about.jpg" alt="Meeskond loov koosolekul / produktsioonikoosolek" />
+      </figure>
+      <h2>Meist</h2>
+      <p>Arthouse Media OU on dünaamiline produktsioonifirma, mis keskendub audiovisuaalse sisu loomisele – alates lühifilmidest ja reklaamidest kuni täispikkade dokumentaalideni. Meie töö ühendab tehnilise meisterlikkuse, visuaalse narratiivi ja loomingulise ambitsiooni. Iga projekt on meile kui uus lugu, mis väärib erakordset teostust.</p>
+    </section>
+
+    <!-- Teenused plokk (2 veergu, pilt + sisu) -->
+    <section id="teenused">
+      <h2>Teenused</h2>
+      <div class="grid2">
+        <article class="card">
+          <div class="thumb"><img src="svc-production.jpg" alt="Võtteplats ja kaamera"/></div>
+          <h3>Professionaalne videoproduktsioon</h3>
+          <p>Reklaamid, korporatiivvideod, sotsiaalmeedia klipid.</p>
+        </article>
+        <article class="card">
+          <div class="thumb"><img src="svc-post.jpg" alt="Montaaž ja värvikorrektsioon"/></div>
+          <h3>Postproduktsioon</h3>
+          <p>Montaaž, värvikorrektsioon, helindamine.</p>
+        </article>
+        <article class="card">
+          <div class="thumb"><img src="svc-story.jpg" alt="Stsenaarium ja loojutustamine"/></div>
+          <h3>Loojutustamine & stsenaarium</h3>
+          <p>Kontseptsioon, skript ja storyboard.</p>
+        </article>
+        <article class="card">
+          <div class="thumb"><img src="svc-brand.jpg" alt="Brändi visuaalne identiteet"/></div>
+          <h3>Visuaalne identiteet</h3>
+          <p>Brändi suunad, stiil, graafika.</p>
+        </article>
+        <article class="card">
+          <div class="thumb"><img src="svc-consult.jpg" alt="Tehniline konsultatsioon"/></div>
+          <h3>Tehniline konsultatsioon & lavastamine</h3>
+          <p>Filmiprojektide planeerimine ja tehniline tugi.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Lai illustratiivne bänner (nagu näites keskel) -->
+    <div class="banner">
+      <img src="wide-showcase.jpg" alt="3D/visual showcase – näidispilt lai bänner" />
+    </div>
+
+    <!-- Miks valida meid? väikesed kaardid reas -->
+    <section id="miks">
+      <h2>Miks valida meid?</h2>
+      <div class="four">
+        <div class="mini"><strong>Kogemus</strong><br/>Aastatepikkune praktika filmitööstuses.</div>
+        <div class="mini"><strong>Personaalsus</strong><br/>Teie lugu, meie teostus – rätseplahendus.</div>
+        <div class="mini"><strong>Täpsus</strong><br/>Tähtaegadest kinni pidamine ja eelarvekindlus.</div>
+        <div class="mini"><strong>Emotsioon</strong><br/>Me ei tooda lihtsalt videot – loome kogemuse.</div>
+      </div>
+    </section>
+
+    <!-- Kes me oleme -->
+    <section id="kes">
+      <h2>Kes me oleme</h2>
+      <p>Meie meeskond koosneb loovprodutsentidest, operaatoritest, monteerijatest ja visionääridest, keda ühendab kirg liikuva pildi vastu. Arthouse Media OU on asutatud eesmärgiga viia Eesti visuaalkultuur uuele tasemele — tuues kokku kunsti, tehnoloogia ja turunduse.</p>
+    </section>
+
+    <!-- Kontakt -->
+    <section id="kontakt">
+      <h2>Kontakt</h2>
+      <p class="sub">Parnu mnt 131, Tallinn, Harjumaa, 11314 Estonia · <a href="mailto:kert@arthousemedia.org" style="color:var(--orange)">kert@arthousemedia.org</a></p>
+      <form id="kontaktForm" novalidate>
+        <div>
+          <label for="nimi">Nimi</label>
+          <input class="input" id="nimi" name="nimi" type="text" placeholder="Teie nimi" required />
+        </div>
+        <div>
+          <label for="email">E‑post</label>
+          <input class="input" id="email" name="email" type="email" placeholder="teie@example.com" required />
+        </div>
+        <div>
+          <label for="sonum">Sõnum</label>
+          <textarea id="sonum" name="sonum" rows="4" placeholder="Kirjeldage lühidalt oma soovi" required></textarea>
+        </div>
+        <div id="formMsg" class="msg" role="status" aria-live="polite"></div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:6px">
+          <button class="btn primary" type="submit">Saada sõnum</button>
+          <a class="btn ghost" href="mailto:kert@arthousemedia.org">Saada e‑kiri</a>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <footer>
+    <div class="footwrap">
+      <div>
+        ⓒ <span id="year"></span> Arthouse Media OU · Parnu mnt 131, Tallinn, Harjumaa · <a href="mailto:kert@arthousemedia.org">kert@arthousemedia.org</a>
+      </div>
+      <div class="social">
+        <a class="icon" href="#" aria-label="Instagram" title="Instagram">IG</a>
+        <a class="icon" href="#" aria-label="Facebook" title="Facebook">Fb</a>
+      </div>
+      <div style="opacity:.85">Design Studio <em>Arthouse</em></div>
+    </div>
+  </footer>
+
+  <script>
+    // Aasta
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Kontaktivorm — lihtne valideerimine + demo-salvestus (ilma telefonita; ei koguta omanikku vms)
+    const form = document.getElementById('kontaktForm');
+    const msg = document.getElementById('formMsg');
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const fd = new FormData(form);
+      const nimi = (fd.get('nimi')||'').trim();
+      const email = (fd.get('email')||'').trim();
+      const sonum = (fd.get('sonum')||'').trim();
+
+      if(!nimi){ return showErr('Palun sisestage nimi.'); }
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ return showErr('Palun kontrollige e‑posti.'); }
+      if(!sonum){ return showErr('Palun kirjutage sõnum.'); }
+
+      const entry = { nimi, email, sonum, ts: new Date().toISOString() };
+      const key = 'arthouse_contacts_orange';
+      const list = JSON.parse(localStorage.getItem(key) || '[]');
+      list.push(entry);
+      localStorage.setItem(key, JSON.stringify(list));
+
+      form.reset();
+      msg.className = 'msg ok';
+      msg.textContent = 'Aitäh! Teie sõnum on edastatud.';
+    });
+
+    function showErr(t){ msg.className = 'msg err'; msg.textContent = t; }
+  </script>
+</body>
+</html>
